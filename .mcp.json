@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vectorial-data": {
+      "type": "http",
+      "url": "https://vectorialdata.com/api/mcp"
+    }
+  }
+}

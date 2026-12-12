@@ -1,0 +1,25 @@
+{
+  "name": "vectorial-data",
+  "displayName": "Vectorial Data",
+  "version": "1.3.0",
+  "description": "Market news and macro events explained in plain language, plus daily stock picks with a public track record you can verify on Base. Read-only, no sign-in, in English, Spanish, Portuguese and Hindi.",
+  "author": {
+    "name": "Vectorial Data",
+    "email": "support@vectorialdata.com"
+  },
+  "homepage": "https://vectorialdata.com/en/developers#mcp",
+  "repository": "https://github.com/vectorialdata/vectorial-data-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "stocks",
+    "stock-market",
+    "market-news",
+    "macroeconomics",
+    "investing",
+    "finance",
+    "research",
+    "blockchain-verification"
+  ],
+  "logo": "assets/logo.png"
+}
