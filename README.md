@@ -11,7 +11,8 @@ Give Claude, ChatGPT, Cursor or any MCP client the market context it usually lac
   markets and what it means.
 - **Vectorial Stocks** — one pick announced per business day among stocks and ETFs listed on U.S. exchanges, with the
   full written thesis and its risks, a model portfolio measured in percentages only, and **every pick hash-chained and
-  attested on Base**, so anyone can check it was decided before it was announced.
+  attested on Base**, so anyone can check its ticker, price and date were not changed afterwards (an erratum covers
+  picks #33–#51).
 
 **Read-only. No sign-up, no API key, no sign-in.** English, Spanish (source), Portuguese and Hindi.
 
@@ -57,18 +58,20 @@ code --add-mcp '{"name":"vectorial-data","type":"http","url":"https://vectoriald
 | `get_market_news` | One news item by id. |
 | `list_economic_events` | Vectorial Economía: the most relevant macro event of each day, newest first. |
 | `get_economic_event` | One macro event: actual vs forecast vs previous, surprise, affected markets and the plain-language analysis. |
-| `get_latest_picks` | The latest announced pick and the 4 before it — the same free view as [/picks](https://vectorialdata.com/picks). |
+| `get_latest_picks` | The 5 latest announced picks: the most recent one and the 4 before it. |
 | `get_stock_research` | A stock's public research: what the company does, why it was picked, the main risk and the full report. |
 | `get_portfolio_summary` | Model portfolio return vs the S&P 500 (bought with the same dollars on the same days), in percent only. |
-| `verify_pick` | One announced pick in the SHA-256 hash chain, with its EAS attestation on Base. |
-| `get_verification_chain` | The whole public hash chain, to recompute it yourself. |
+| `verify_pick` | One announced pick in the SHA-256 hash chain, and whether its EAS attestation on Base matches it (`attestation_matches`, `attested_at`). |
+| `get_verification_chain` | The public hash chain, 50 links per call by default (the whole chain is in [picks-ledger.json](https://vectorialdata.com/picks-ledger.json)), with the attestation check and the erratum. |
 
-Every tool is read-only and idempotent, and every text field comes in `en` (default), `es`, `pt` or `hi`.
+Every tool is read-only and idempotent. Tools with a `language` parameter return their text in `en` (default), `es`,
+`pt` or `hi` (each description says which fields stay in English or may fall back to Spanish); `get_portfolio_summary`,
+`verify_pick` and `get_verification_chain` answer in English.
 
 **Rules the data follows:** only announced picks are ever returned (nothing still in the announcement queue, and no
 news about a pick before it's announced). `announced_date` and `price_at_announcement` are when and at what price a pick
-was announced; `decision_date` — the date sealed in the hash chain and on Base — is earlier and only proves it was
-decided before the announcement. Returns are in percent, gross of taxes, fees and FX; dollar amounts are never
+was announced; `decision_date` — the date sealed in the hash chain — is the model's private decision, on or before the announcement
+day; `attested_at` says when Base recorded it. Returns are in percent, gross of taxes, fees and FX; dollar amounts are never
 published.
 
 ## Try it without a client
@@ -94,6 +97,10 @@ and each link is attested on Base with EAS. `get_verification_chain` (or
 [picks-ledger.json](https://vectorialdata.com/picks-ledger.json)) gives you every link to recompute it, and the response
 says honestly what the chain does and doesn't prove.
 
+**Known erratum:** the attestations of picks #33–#51 store a different chainHash, because pick #26's price was
+temporarily changed in our data in April 2026 (ticker, price, date and pick number of those attestations do match);
+`verify_pick` reports it.
+
 ## Disclaimer
 
 Editorial research for information only, not personalized investment advice. Vectorial Data is not a broker or a
@@ -102,4 +109,4 @@ registered investment adviser.
 ## License
 
 MIT for this repository's documentation and example. The data the server returns belongs to Vectorial Data; cite the
-`url` field when you use an item.
+item's page (`url`; `research_url` in `get_latest_picks`, `verify_url` in `verify_pick`) when you use an item.
